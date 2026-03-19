@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Callback Mercado Libre</title>
+</head>
+<body>
+  <h1>Autorización Mercado Libre</h1>
+  <p id="mensaje">Buscando código...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+
+    if (code) {
+      document.getElementById("mensaje").textContent =
+        "Código recibido: " + code;
+    } else if (error) {
+      document.getElementById("mensaje").textContent =
+        "Error recibido: " + error;
+    } else {
+      document.getElementById("mensaje").textContent =
+        "No se recibió ningún código.";
+    }
+  </script>
+</body>
+</html>
